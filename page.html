@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ pages[key][0] }} | سوريا ستور</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div class="bar"><a class="logo" href="/">سوريا ستور</a><button id="toggle" aria-label="القائمة" aria-expanded="false">☰</button><nav id="nav">{% for k,v in pages.items() %}<a href="{{ '/' if k=='home' else '/'+k }}">{{ v[0] }}</a>{% endfor %}</nav></div></header>
+<main><section class="hero"><h1>{{ pages[key][1] }}</h1><p>{{ pages[key][2] }}</p>{% if key=='home' %}<a class="btn" href="/games">تصفح الألعاب</a>{% endif %}</section>
+{% if key=='home' or key=='games' %}<h2>الألعاب المتوفرة</h2><div class="grid">{% for name,desc in products %}<article><div class="emoji">🎮</div><h3>{{ name }}</h3><p>{{ desc }}</p><a class="btn" href="/contact">اطلب الآن</a></article>{% endfor %}</div>{% endif %}
+{% if key=='payment' %}<article><h2>طريقة الدفع</h2><ol><li>تواصل مع الدعم لمعرفة السعر وبيانات التحويل.</li><li>حوّل المبلغ عبر شام كاش.</li><li>أرسل رقم العملية وإثبات التحويل للدعم.</li><li>انتظر تأكيد الدفع وتنفيذ الطلب.</li></ol><p>لا يوجد دفع تلقائي في هذه النسخة.</p></article>{% endif %}
+{% if key=='track' or key=='contact' or key=='apps' or key=='payment' %}<article><h2>التواصل مع الدعم</h2>{% if whatsapp %}<a class="btn" href="https://wa.me/{{ whatsapp }}" rel="noopener">واتساب</a>{% else %}<p>لم يتم إعداد رقم الدعم بعد.</p>{% endif %}</article>{% endif %}
+{% if key=='privacy' %}<article><h2>تنبيه</h2><p>هذه صفحة أولية، يجب مراجعة الشروط وسياسة الخصوصية واعتمادها قبل استقبال طلبات حقيقية.</p></article>{% endif %}
+</main><footer>© سوريا ستور | <a href="/privacy">الخصوصية والشروط</a></footer>
+<script>const b=document.getElementById('toggle'),n=document.getElementById('nav');b.onclick=()=>{n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'));};</script></body></html>
